@@ -22,19 +22,30 @@
 
 ## Установка
 
-Поместите репозиторий в `~/.agents/skills/feature-development`. Для Hermes добавьте доверенный каталог навыков в `skills.external_dirs`. В OpenCode, Codex, Pi и Hermes нужны независимые сессии с ограничением прав. В Pi может потребоваться расширение для делегирования.
+Глобальная установка для OpenCode через [Skills CLI](https://github.com/vercel-labs/skills) (нужен Node.js с `npx`):
 
-Для команды `/fd` и ролей OpenCode выполните из корня скилла в Bash или Zsh:
+```sh
+npx skills add nikitabaskov/feature-development -g -a opencode
+```
+
+Для выбора других агентов уберите `-a opencode`. Без `-g` скилл устанавливается только в текущий проект. Вручную можно поместить репозиторий в `~/.agents/skills/feature-development`.
+
+Для полного цикла нужны независимые сессии с ограничением прав. В Pi может потребоваться расширение для делегирования. Для Hermes добавьте доверенный каталог навыков в `skills.external_dirs`.
+
+### Команда `/fd` и роли OpenCode
+
+После глобальной установки подключите команду и обе роли отдельно. Выполните в Bash или Zsh:
 
 ```sh
 config="${XDG_CONFIG_HOME:-$HOME/.config}/opencode"
+skill="$HOME/.agents/skills/feature-development"
 mkdir -p "$config/agents" "$config/commands"
 for item in agents/feature-{developer,reviewer}.md commands/fd.md; do
   if [ -e "$config/$item" ] || [ -L "$config/$item" ]; then
     echo "Пропущено: $config/$item уже существует"
     continue
   fi
-  ln -s "$PWD/$item" "$config/$item"
+  ln -s "$skill/$item" "$config/$item"
 done
 ```
 
