@@ -10,7 +10,7 @@
 Используй feature-development, возьми в работу SHOP-123
 ```
 
-В OpenCode доступна дополнительная команда `/feature SHOP-123`. Если ключа нет, опишите задачу: `/feature Исправить поиск по артикулу`. Команда найдёт совпадения в Jira или создаст задачу по правилам проекта. Вызов `/feature` без аргументов предложит до трёх задач с доски.
+В OpenCode доступна дополнительная команда `/fd SHOP-123`. Если ключа нет, опишите задачу: `/fd Исправить поиск по артикулу`. Команда найдёт совпадения в Jira или создаст задачу по правилам проекта. Вызов `/fd` без аргументов предложит до трёх задач с доски.
 
 ## Как это работает
 
@@ -69,7 +69,7 @@ flowchart TD
 ```sh
 config="${XDG_CONFIG_HOME:-$HOME/.config}/opencode"
 mkdir -p "$config/skills" "$config/agents" "$config/commands"
-for item in agents/feature-{developer,reviewer}.md commands/feature.md; do
+for item in agents/feature-{developer,reviewer}.md commands/fd.md; do
   if [ -e "$config/$item" ] || [ -L "$config/$item" ]; then
     echo "Пропущено: $config/$item уже существует"
     continue
@@ -78,6 +78,6 @@ for item in agents/feature-{developer,reviewer}.md commands/feature.md; do
 done
 ```
 
-Команды рассчитаны на Bash или Zsh и свободные пути назначения. Если `/feature` уже установлен, сначала сохраните прежние файлы. Символические ссылки используют текущую версию из этого каталога: при смене ветки меняются и инструкции OpenCode.
+Команды рассчитаны на Bash или Zsh и свободные пути назначения. Если `/fd` уже установлен, сначала сохраните прежние файлы. Символические ссылки используют текущую версию из этого каталога: при смене ветки меняются и инструкции OpenCode.
 
-Откройте рабочий проект в OpenCode и вызовите `/feature`.
+Откройте рабочий проект в OpenCode и вызовите `/fd`.
